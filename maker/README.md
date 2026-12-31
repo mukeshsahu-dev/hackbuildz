@@ -1,13 +1,24 @@
 # Little Moments Maker
 
-The maker UI is in this folder. The backend Worker and Supabase schema are in ../backend.
+The current frontend is in `maker/`; generated sites are rendered by `s/index.html` using the original root `index.html` as the template. The backend is the Supabase Edge Function `greeting-api`.
 
-## Setup required
-1. Create a Supabase project and run backend/schema.sql in its SQL Editor.
-2. Deploy backend/worker.js as a Cloudflare Worker using backend/wrangler.toml.
-3. Add Worker secrets SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY. Never put the service-role key in frontend JavaScript.
-4. Set SITE_ORIGIN to the deployed viewer origin and replace API_BASE in app.js with the Worker URL.
-5. Build and deploy the viewer route at /s/ (still required; it must fetch /api/sites?id=... and render the original greeting template using the returned values).
-6. Deploy the maker folder at /maker/.
+## Supabase project
+- Project ref: `xkfgdrtyxesettwdivis`
+- Region: `ap-south-1` (Mumbai)
+- Edge Function: `greeting-api`
+- API URL: `https://xkfgdrtyxesettwdivis.supabase.co/functions/v1/greeting-api`
 
-The API enforces 30-day expiry on reads and the scheduled Worker removes expired rows and uploaded photos daily.
+## Behaviour and limits
+- Users can create without signing up.
+- A maximum of 3 sites per identified IP address per 24 hours (best-effort if the gateway supplies an IP header).
+- Up to 3 photos, max 1 MB each; supported types JPG, PNG, WEBP, GIF.
+- Each generated page expires 30 days after creation.
+- Public view requests return 404 as soon as a page has expired.
+- Supabase Cron invokes daily cleanup to delete expired rows and photo objects.
+- Photos are stored in a public bucket because pages are public; tell users uploads are publicly viewable while the site is active.
+
+## Deployment
+GitHub Pages must serve the repository root unchanged. The maker will be at `/maker/`; generated sites are at `/s/?id=<id>`.
+The Edge Function is deployed directly in Supabase. Do not copy a service-role/secret key into this repository or frontend files. The publishable key in the frontend is designed to be public.
+
+The original root `index.html` and `assets/` are the template and are not modified by the maker.
