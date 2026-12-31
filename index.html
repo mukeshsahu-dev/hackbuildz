@@ -338,11 +338,22 @@ function resetQuest(){
  adventureHint.textContent='Help Harsh cross two little hurdles to meet Dharna!';
  royalEnding.classList.remove('show');jumpButton.disabled=false;jumpButton.textContent='START THE QUEST ♡';
 }
+function armJump(delay,label){
+ jumpButton.disabled=true;
+ let remaining=delay/1000;
+ jumpButton.textContent=label+' · '+remaining;
+ const tick=setInterval(()=>{remaining--;if(remaining>0)jumpButton.textContent=label+' · '+remaining;},1000);
+ setTimeout(()=>{clearInterval(tick);jumpButton.disabled=false;jumpButton.textContent=label;},delay);
+}
 function doJump(){
- if(jumpBusy)return;
- if(!questStarted){questStarted=true;jumpButton.textContent='JUMP!';adventureHint.textContent='First hurdle ahead — tap jump!';playTone(520,.1);return;}
- if(jumpCount>=2)return;
- jumpBusy=true;jumpCount++;
+ if(jumpBusy||jumpCount>=2)return;
+ if(!questStarted){
+  questStarted=true;adventureHint.textContent='Get ready for the first hurdle!';
+  playTone(520,.1);armJump(4500,'JUMP 1 / 2');
+  return;
+ }
+ if(jumpButton.disabled)return;
+ jumpBusy=true;jumpButton.disabled=true;jumpCount++;
  runner.classList.add('leap');runner.style.left=jumpCount===1?'42%':'76%';
  playTone(460,.09,'triangle');setTimeout(()=>playTone(760,.13,'triangle'),110);
  setTimeout(()=>{
@@ -350,10 +361,11 @@ function doJump(){
   document.getElementById(jumpCount===1?'hurdleOne':'hurdleTwo').classList.add('cleared');
   progressFill.style.width=(jumpCount*50)+'%';
   progressLabel.textContent='JUMPS COMPLETED: '+jumpCount+' / 2';
-  if(jumpCount===1){adventureHint.textContent='Nice jump! One more hurdle and the castle is yours.';jumpBusy=false;}
-  else{
+  if(jumpCount===1){
+   adventureHint.textContent='Great jump! Get ready for the final hurdle.';
+   jumpBusy=false;armJump(4500,'JUMP 2 / 2');
+  }else{
    adventureHint.textContent='You made it!';
-   jumpButton.disabled=true;
    setTimeout(()=>{royalEnding.classList.add('show');playChime();},450);
   }
  },560);
