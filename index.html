@@ -34,6 +34,9 @@ p{font-size:clamp(17px,2.7vw,21px);line-height:1.65;margin:12px auto;max-width:6
 @keyframes rise{from{opacity:0;transform:translateY(25px) scale(.96)}to{opacity:1;transform:none}}
 .photo-frame{margin:24px auto 20px;padding:10px;background:linear-gradient(135deg,#fff5d9,#e7a4b8,#fff);border-radius:24px;box-shadow:0 20px 50px #79203c3a;transform:rotate(-1deg);max-width:700px}
 .photo-frame img{display:block;width:100%;height:auto;max-height:390px;object-fit:cover;border-radius:16px}
+.couple-frame{display:grid;grid-template-columns:1fr 1fr;gap:0;overflow:hidden}
+.couple-left{min-height:300px;background-image:url("assets/together-frame.webp");background-size:200% 100%;background-position:left center;clip-path:polygon(0 0,100% 0,91% 100%,0 100%)}
+.couple-frame .couple-right{width:100%;height:390px;max-height:390px;object-fit:cover;object-position:center;border-radius:0}
 .quote{font-style:italic;color:#78324c}
 .heart-button{border:0;background:transparent;cursor:pointer;margin:24px auto 4px;display:grid;place-items:center;gap:8px;color:#8e244b;font:13px Arial,sans-serif;letter-spacing:.1em}
 .heart3d{width:74px;height:74px;position:relative;transform:rotate(-45deg);background:linear-gradient(145deg,#ff9bb5,#d9275e 65%,#8d1744);border-radius:12px;box-shadow:inset 7px 7px 13px #fff6,inset -8px -8px 16px #7e123c66,0 13px 22px #a326514d;animation:beat 1.4s infinite}
@@ -54,9 +57,59 @@ p{font-size:clamp(17px,2.7vw,21px);line-height:1.65;margin:12px auto;max-width:6
 footer{font:11px Arial,sans-serif;letter-spacing:.13em;color:#98405d;margin-top:20px}
 @media(max-width:520px){.snap{padding:26px 15px}.photo-frame img{max-height:280px}.gallery{gap:9px}.gallery img{height:170px}.note{padding:16px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+/* New mini-game and final promise page */
+.game-card{max-width:650px;margin:22px auto;padding:22px;border:1px solid #fff;background:#fff9f5d9;border-radius:24px;box-shadow:0 18px 45px #9b315022}
+.game-hearts{display:flex;justify-content:center;align-items:center;gap:clamp(8px,3vw,22px);flex-wrap:wrap;margin:24px auto;min-height:90px}
+.game-heart{border:0;background:linear-gradient(145deg,#ff9db8,#d52b61);color:#fff;font-size:clamp(28px,5vw,42px);width:62px;height:62px;border-radius:18px 18px 22px 22px;box-shadow:inset 5px 5px 12px #fff6,inset -6px -7px 12px #7e123c55,0 10px 18px #a3265133;cursor:pointer;animation:heart-hop 2s ease-in-out infinite;transition:transform .2s,opacity .2s}
+.game-heart:nth-child(2n){animation-delay:.35s}.game-heart:nth-child(3n){animation-delay:.7s}
+.game-heart:active{transform:scale(.8)}
+.game-heart.found{opacity:.25;transform:scale(.65);pointer-events:none;animation:none}
+@keyframes heart-hop{0%,100%{translate:0 0}50%{translate:0 -9px}}
+.game-status{font:600 13px Arial,sans-serif;letter-spacing:.1em;color:#9c3d5d}
+.game-win{display:none;margin:15px auto 0;padding:16px;border-radius:16px;background:#fff;color:#a52c56;animation:rise .5s both}
+.game-win.show{display:block}
+.promise-wrap{border:0;background:transparent;cursor:pointer;display:block;perspective:1000px;margin:28px auto 12px;width:min(320px,82vw);height:220px;position:relative}
+.promise-card{position:absolute;inset:35px 0 0;border-radius:18px;background:linear-gradient(145deg,#fff7e9,#f8bfd0);border:2px solid #fff;box-shadow:0 18px 35px #8e244b33;display:grid;place-items:center;padding:22px;color:#a52c56}
+.promise-card .stamp{font-size:36px}
+.promise-lid{position:absolute;z-index:2;top:35px;left:0;width:100%;height:100px;transform-origin:top;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(145deg,#f4a1b9,#c72e60);border:2px solid #fff8;transition:transform .85s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 5px 5px #8e244b33)}
+.promise-wrap.open .promise-lid{transform:rotateX(180deg)}
+.promise-ribbon{position:absolute;z-index:3;left:calc(50% - 11px);top:35px;width:22px;height:185px;background:linear-gradient(90deg,#e6b65d,#fff0bd,#d4a34a);pointer-events:none;transition:opacity .35s}
+.promise-wrap.open .promise-ribbon{opacity:0}
+.promise-note{display:none;max-width:600px;margin:20px auto;padding:24px;border:1px solid #fff;border-radius:22px;background:#fffaf4e8;box-shadow:0 18px 45px #9b315022;animation:rise .75s both}
+.promise-note.show{display:block}
+.promise-note h3{color:#c52f61;font-size:clamp(24px,5vw,36px);margin:0 0 12px}
+@media(max-width:520px){.game-card{padding:17px}.game-heart{width:54px;height:54px}.promise-wrap{height:205px}}
+
 </style>
 </head>
 <body>
+
+<section class="snap" id="heart-game">
+ <div class="glow"></div>
+ <div class="content">
+  <div class="eyebrow">A tiny warm-up · Chapter one</div>
+  <h1>Heart<br>Hunt <span style="font-size:.55em">♡</span></h1>
+  <div class="names">HARSH &nbsp; × &nbsp; DHARNA</div>
+  <p>Before the memories begin, there's a little game. Find all five floating hearts to unlock a cheerful note for 2027.</p>
+  <div class="game-card">
+   <div class="game-status" id="gameStatus">HEARTS FOUND: 0 / 5</div>
+   <div class="game-hearts" id="gameHearts" aria-label="Find and tap all five hearts">
+    <button class="game-heart" aria-label="Find heart 1">♥</button>
+    <button class="game-heart" aria-label="Find heart 2">♥</button>
+    <button class="game-heart" aria-label="Find heart 3">♥</button>
+    <button class="game-heart" aria-label="Find heart 4">♥</button>
+    <button class="game-heart" aria-label="Find heart 5">♥</button>
+   </div>
+   <div class="game-win" id="gameWin">
+    <strong>All five found! ✨</strong>
+    <p>May 2027 bring you plenty of little wins, bright ideas and happy surprises.</p>
+   </div>
+  </div>
+  <a class="next" href="#start">OPEN THE NEW YEAR GIFT ↓</a>
+ </div>
+</section>
+
 <section class="snap" id="start">
  <div class="glow"></div>
  <div class="content">
@@ -85,7 +138,7 @@ footer{font:11px Arial,sans-serif;letter-spacing:.13em;color:#98405d;margin-top:
  <div class="content">
   <div class="eyebrow">Chapter two · A shared frame</div>
   <h2>Little moments,<br>lasting memories.</h2>
-  <div class="photo-frame"><img src="assets/together-frame.webp" alt="Harsh and Dharna together in a split photo frame"></div>
+  <div class="photo-frame couple-frame"><div class="couple-left" role="img" aria-label="Dharna in the original photo"></div><img class="couple-right" src="assets/harsh-smile.webp" alt="Harsh smiling in a black shirt"></div>
   <p class="quote">“The best memories are often made in ordinary moments — a smile, a laugh, and a moment that becomes special.”</p>
   <div class="note">
    <p><strong>Harsh × Dharna</strong></p>
@@ -118,11 +171,48 @@ footer{font:11px Arial,sans-serif;letter-spacing:.13em;color:#98405d;margin-top:
   <footer>ONE NEW YEAR · MANY LITTLE MEMORIES</footer>
  </div>
 </section>
+<section class="snap" id="promise">
+ <div class="glow"></div>
+ <div class="content">
+  <div class="eyebrow">The last page · A little promise</div>
+  <h2>One open promise ♡</h2>
+  <p>Some words are worth keeping. Tap the gift card and let it open.</p>
+  <button class="promise-wrap" id="promiseGift" aria-label="Open the promise gift card">
+   <span class="promise-card"><span class="stamp">♡</span><strong>FOR HARSH & DHARNA</strong><small>Tap to open</small></span>
+   <span class="promise-lid"></span><span class="promise-ribbon"></span>
+  </button>
+  <div class="promise-note" id="promiseNote">
+   <div class="eyebrow">A promise for the year ahead</div>
+   <h3>Dear Dharna,</h3>
+   <p>I promise to respect your dreams, celebrate your achievements, listen with kindness, be honest, and always encourage you to grow into the person you want to become.</p>
+   <p class="quote">“May we keep choosing kindness, trust, respect and encouragement — in every season.”</p>
+   <div class="names">HARSH &nbsp; ♡ &nbsp; DHARNA · 2027</div>
+  </div>
+  <a class="next" href="#start">↺ REVISIT THE GIFT</a>
+  <footer>THE END OF THIS LITTLE 2027 SURPRISE · THE START OF NEW MEMORIES</footer>
+ </div>
+</section>
 <script>
 const gift=document.getElementById('gift');
 const message=document.getElementById('giftMessage');
 gift.addEventListener('click',()=>{message.classList.toggle('show');gift.style.transform=message.classList.contains('show')?'rotateY(180deg) scale(.92)':'none';});
 document.getElementById('openMemories').addEventListener('click',()=>document.getElementById('memories').scrollIntoView({behavior:'smooth'}));
+
+const gameButtons=[...document.querySelectorAll('.game-heart')];
+let foundHearts=0;
+gameButtons.forEach(button=>button.addEventListener('click',()=>{
+ if(button.classList.contains('found')) return;
+ button.classList.add('found');
+ foundHearts++;
+ document.getElementById('gameStatus').textContent='HEARTS FOUND: '+foundHearts+' / 5';
+ if(foundHearts===5) document.getElementById('gameWin').classList.add('show');
+}));
+const promiseGift=document.getElementById('promiseGift');
+promiseGift.addEventListener('click',()=>{
+ promiseGift.classList.toggle('open');
+ document.getElementById('promiseNote').classList.toggle('show');
+});
+
 const symbols=['♡','♥','✧','❀','✦'];
 for(let i=0;i<34;i++){
  const el=document.createElement('span');
@@ -137,5 +227,8 @@ for(let i=0;i<34;i++){
  document.body.appendChild(el);
 }
 </script>
+
+
+
 </body>
 </html>
