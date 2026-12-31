@@ -100,7 +100,7 @@ Deno.serve(async (req: Request) => {
           if(bytes.byteLength>1048576) throw new Error("Each photo must be 1 MB or smaller.");
           const ext=mime==="image/jpeg"?"jpg":mime.split("/")[1], path=`${id}/photo-${index}.${ext}`;
           const upload=await fetch(`${SUPABASE_URL}/storage/v1/object/greeting-photos/${path}`,{
-            method:"POST",headers:adminHeaders({"Content-Type":mime,"x-upsert":"false"}),body:bytes,
+            method:"POST",headers:adminHeaders({"Content-Type":mime,"x-upsert":"false","cache-control":"max-age=60"}),body:bytes,
           });
           if(!upload.ok){console.error("Photo upload failed",upload.status,await upload.text());throw new Error("A photo could not be uploaded. Please retry.");}
           uploadedPaths.push(path);
