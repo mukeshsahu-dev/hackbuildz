@@ -1,9 +1,0 @@
-name = "little-moments-api"
-main = "worker.js"
-compatibility_date = "2026-12-31"
-
-[triggers]
-crons = ["17 3 * * *"]
-
-[vars]
-SITE_ORIGIN = "YOUR_HOSTED_VIEWER_ORIGIN"
