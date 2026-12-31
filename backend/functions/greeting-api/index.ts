@@ -76,6 +76,10 @@ Deno.serve(async (req: Request) => {
       const fromName = safeText(data.fromName, 40, true);
       const toName = safeText(data.toName, 40, true);
       const message = safeText(data.message, 1200, true);
+      const relationships = ["girlfriend","boyfriend","friend","bestfriend","bestie","sister","brother"];
+      const themes = ["rose","lavender","ocean","sunshine","midnight","forest"];
+      const relationship = relationships.includes(data.relationship) ? data.relationship : "friend";
+      const theme = themes.includes(data.theme) ? data.theme : "rose";
       if (!fromName || !toName || !message) return reply({ error: "Please provide both names and a message." }, 400);
       if (!Array.isArray(data.photos) || data.photos.length > 3) return reply({ error: "You can upload up to 3 photos." }, 400);
       const ip = req.headers.get("cf-connecting-ip") || req.headers.get("x-real-ip") || (req.headers.get("x-forwarded-for") || "").split(",")[0].trim();
@@ -93,6 +97,7 @@ Deno.serve(async (req: Request) => {
       try {
         for (let index=0; index<data.photos.length; index++) {
           const photo=data.photos[index], mime=typeof photo.type==="string"?photo.type:"";
+          const photoRole=["together","own","recipient","friend","bestfriend","bestie","group"].includes(photo.role) ? photo.role : "group";
           if (!/^image\/(jpeg|png|webp|gif)$/.test(mime) || typeof photo.dataUrl!=="string") throw new Error("Use JPG, PNG, WEBP or GIF photos.");
           const prefix=`data:${mime};base64,`;
           if(!photo.dataUrl.startsWith(prefix)) throw new Error("An uploaded photo is invalid.");
@@ -104,12 +109,12 @@ Deno.serve(async (req: Request) => {
           });
           if(!upload.ok){console.error("Photo upload failed",upload.status,await upload.text());throw new Error("A photo could not be uploaded. Please retry.");}
           uploadedPaths.push(path);
-          photoUrls.push(`${SUPABASE_URL}/storage/v1/object/public/greeting-photos/${path}`);
+          photoUrls.push({ role: photoRole, url: `${SUPABASE_URL}/storage/v1/object/public/greeting-photos/${path}` });
         }
         const expiresAt=new Date(Date.now()+30*86400000).toISOString();
         await api("/rest/v1/greeting_sites",{method:"POST",headers:{"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({
           id,from_name:fromName,to_name:toName,title:safeText(data.title,70)||"A little surprise for you",
-          message,closing:safeText(data.closing,100),photos:photoUrls,expires_at:expiresAt,
+          message,closing:safeText(data.closing,100),relationship,theme,photos:photoUrls,expires_at:expiresAt,
         })});
         return reply({id,url:`${SITE_ORIGIN}/s/?id=${id}`,expiresAt},201);
       } catch(error) {
@@ -120,7 +125,7 @@ Deno.serve(async (req: Request) => {
     if(req.method==="GET"){
       const id=url.searchParams.get("id")||"";
       if(!/^[a-f0-9]{12}$/.test(id))return reply({error:"Website not found."},404);
-      const response=await api(`/rest/v1/greeting_sites?id=eq.${encodeURIComponent(id)}&select=from_name,to_name,title,message,closing,photos,created_at,expires_at&limit=1`);
+      const response=await api(`/rest/v1/greeting_sites?id=eq.${encodeURIComponent(id)}&select=from_name,to_name,title,message,closing,relationship,theme,photos,created_at,expires_at&limit=1`);
       const rows=await response.json();
       if(!rows[0]||Date.parse(rows[0].expires_at)<=Date.now())return reply({error:"This website has expired or does not exist."},404);
       return reply(rows[0]);
