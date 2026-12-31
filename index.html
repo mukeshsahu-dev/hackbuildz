@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f9d5df">
+<title>Harsh × Dharna | Hello, 2027</title>
+<style>
+:root{--pink:#ffdce7;--rose:#e94f79;--deep:#8e244b;--cream:#fff8f8;--ink:#56283a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y mandatory}
+body{margin:0;color:var(--ink);font-family:Georgia,"Times New Roman",serif;background:#f8dce4}
+.snap{min-height:100svh;scroll-snap-align:start;position:relative;overflow:hidden;display:grid;place-items:center;padding:34px 18px;background:linear-gradient(135deg,rgba(255,235,241,.82),rgba(255,190,209,.68)),url("assets/pink-heart-background.jpg") center/cover fixed}
+.snap:nth-of-type(2){background:linear-gradient(135deg,rgba(255,230,238,.84),rgba(255,196,211,.78)),url("assets/pink-heart-background.jpg") center/cover}
+.snap:nth-of-type(3){background:linear-gradient(135deg,#fbd7e2,#f8b9cc 55%,#fce9ee)}
+.glow{position:absolute;width:55vw;height:55vw;max-width:520px;max-height:520px;border-radius:50%;background:#fff;filter:blur(85px);opacity:.28;pointer-events:none}
+.content{position:relative;z-index:2;width:min(760px,100%);text-align:center}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;font:600 11px Arial,sans-serif;color:#a33d60}
+h1{font-size:clamp(42px,9vw,82px);line-height:.98;margin:16px 0;color:#a52c56;text-shadow:0 5px 22px #fff8}
+h2{font-size:clamp(32px,6vw,54px);margin:10px 0 16px;color:#a52c56}
+p{font-size:clamp(17px,2.7vw,21px);line-height:1.65;margin:12px auto;max-width:620px}
+.names{font:600 14px Arial,sans-serif;letter-spacing:.12em;color:#9c3d5d}
+.gift-wrap{margin:36px auto 18px;perspective:900px}
+.gift{width:160px;height:130px;margin:auto;position:relative;cursor:pointer;transform-style:preserve-3d;filter:drop-shadow(0 18px 18px #9b315044);transition:transform .5s}
+.gift:hover{transform:translateY(-8px) rotateY(-8deg)}
+.gift-box{position:absolute;bottom:0;left:10px;width:140px;height:92px;border-radius:8px 8px 15px 15px;background:linear-gradient(110deg,#d92e62,#ff7196);border:2px solid #fff4}
+.gift-lid{position:absolute;top:24px;left:0;width:160px;height:28px;border-radius:7px;background:linear-gradient(100deg,#a92550,#fa7095);z-index:2;border:2px solid #fff5}
+.ribbon-v{position:absolute;left:69px;top:24px;width:22px;height:102px;background:linear-gradient(90deg,#ffe5a7,#fff6d8,#eebd69);z-index:3}
+.bow{position:absolute;top:0;left:57px;width:46px;height:34px;border:9px solid #ffe4a3;border-radius:70% 20% 70% 20%;transform:rotate(15deg);z-index:4}
+.gift-hint{font:12px Arial,sans-serif;letter-spacing:.1em;color:#8e3554}
+.message{display:none;margin:24px auto 0;padding:24px 22px;max-width:590px;border:1px solid #fff;border-radius:22px;background:#fff9f3d9;box-shadow:0 16px 50px #9e345322;animation:rise .8s both}
+.message.show{display:block}
+.message strong{display:block;color:#c52f61;font-size:clamp(24px,5vw,36px);margin:8px 0}
+@keyframes rise{from{opacity:0;transform:translateY(25px) scale(.96)}to{opacity:1;transform:none}}
+.photo-frame{margin:24px auto 20px;padding:10px;background:linear-gradient(135deg,#fff5d9,#e7a4b8,#fff);border-radius:24px;box-shadow:0 20px 50px #79203c3a;transform:rotate(-1deg);max-width:700px}
+.photo-frame img{display:block;width:100%;height:auto;max-height:390px;object-fit:cover;border-radius:16px}
+.quote{font-style:italic;color:#78324c}
+.heart-button{border:0;background:transparent;cursor:pointer;margin:24px auto 4px;display:grid;place-items:center;gap:8px;color:#8e244b;font:13px Arial,sans-serif;letter-spacing:.1em}
+.heart3d{width:74px;height:74px;position:relative;transform:rotate(-45deg);background:linear-gradient(145deg,#ff9bb5,#d9275e 65%,#8d1744);border-radius:12px;box-shadow:inset 7px 7px 13px #fff6,inset -8px -8px 16px #7e123c66,0 13px 22px #a326514d;animation:beat 1.4s infinite}
+.heart3d:before,.heart3d:after{content:"";position:absolute;width:74px;height:74px;border-radius:50%;background:inherit}
+.heart3d:before{top:-37px;left:0}.heart3d:after{left:37px;top:0}
+.heart3d span{position:absolute;z-index:2;inset:0;transform:rotate(45deg);display:grid;place-items:center;color:#fff;font-size:27px}
+@keyframes beat{0%,100%{transform:rotate(-45deg) scale(1)}50%{transform:rotate(-45deg) scale(1.09)}}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:24px auto;max-width:650px}
+.gallery figure{margin:0;padding:7px;background:#fff9;border:1px solid #fff;border-radius:18px;box-shadow:0 12px 26px #8e244b24;transform:rotate(var(--tilt,1deg));}
+.gallery figure:nth-child(2n){--tilt:-1.5deg}
+.gallery img{width:100%;height:clamp(150px,28vw,250px);object-fit:cover;border-radius:12px;display:block}
+.gallery figcaption{font:12px Arial,sans-serif;letter-spacing:.05em;padding:9px 2px 3px;color:#99405f}
+.note{background:#fff9f5c9;border:1px solid #fff8;border-radius:20px;padding:20px;margin:18px auto;max-width:620px;box-shadow:0 12px 32px #9b315022}
+.next{display:inline-block;margin-top:18px;border:1px solid #b94c70;border-radius:30px;padding:12px 20px;color:#8e244b;text-decoration:none;font:12px Arial,sans-serif;letter-spacing:.1em;background:#fff8}
+.particle{position:absolute;z-index:1;bottom:-30px;left:var(--x);font-size:var(--s);opacity:.7;animation:float var(--t) linear infinite;animation-delay:var(--d);pointer-events:none}
+@keyframes float{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}12%{opacity:.75}100%{transform:translate3d(var(--drift),-115vh,0) rotate(330deg);opacity:0}}
+.bubble{position:absolute;z-index:1;left:var(--x);bottom:-60px;width:var(--s);height:var(--s);border-radius:50%;border:1px solid #fff9;background:radial-gradient(circle at 30% 25%,#fff9,#ff9ab54d 50%,#fff1);animation:float var(--t) linear infinite;animation-delay:var(--d);pointer-events:none}
+footer{font:11px Arial,sans-serif;letter-spacing:.13em;color:#98405d;margin-top:20px}
+@media(max-width:520px){.snap{padding:26px 15px}.photo-frame img{max-height:280px}.gallery{gap:9px}.gallery img{height:170px}.note{padding:16px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<section class="snap" id="start">
+ <div class="glow"></div>
+ <div class="content">
+  <div class="eyebrow">A little surprise for the new year</div>
+  <h1>Hello,<br>2027 <span style="font-size:.55em">♡</span></h1>
+  <div class="names">HARSH &nbsp; × &nbsp; DHARNA</div>
+  <p>Some moments deserve their own little place. Here's a tiny collection of smiles, memories and good wishes for the year ahead.</p>
+  <div class="gift-wrap">
+   <button class="gift" id="gift" aria-label="Open the New Year gift">
+    <span class="gift-box"></span><span class="gift-lid"></span><span class="ribbon-v"></span><span class="bow"></span>
+   </button>
+  </div>
+  <div class="gift-hint">TAP THE GIFT TO OPEN YOUR 2027 NOTE</div>
+  <div class="message" id="giftMessage">
+   <div class="eyebrow">A wish for 2027</div>
+   <strong>Dear Dharna,</strong>
+   <p>May 2027 bring you bright mornings, peaceful days, endless reasons to smile and the courage to chase every dream. May this year be filled with beautiful little moments and memories worth keeping.</p>
+   <p class="quote">“A new year is a fresh page — may yours be full of colour, kindness and happiness.”</p>
+   <div class="names">WITH WARM WISHES · HARSH</div>
+  </div>
+  <a class="next" href="#chapter-two">SCROLL TO THE NEXT PAGE ↓</a>
+ </div>
+</section>
+<section class="snap" id="chapter-two">
+ <div class="glow"></div>
+ <div class="content">
+  <div class="eyebrow">Chapter two · A shared frame</div>
+  <h2>Little moments,<br>lasting memories.</h2>
+  <div class="photo-frame"><img src="assets/together-frame.webp" alt="Harsh and Dharna together in a split photo frame"></div>
+  <p class="quote">“The best memories are often made in ordinary moments — a smile, a laugh, and a moment that becomes special.”</p>
+  <div class="note">
+   <p><strong>Harsh × Dharna</strong></p>
+   <p>May we always make room for encouragement, respect, silly laughs and genuine happiness. Here's to cheering for each other's dreams and making 2027 a memorable chapter.</p>
+  </div>
+  <button class="heart-button" id="openMemories" aria-label="Open the memories page">
+   <span class="heart3d"><span>♡</span></span>
+   <span>TOUCH THE HEART FOR MORE MEMORIES</span>
+  </button>
+  <footer>MADE WITH CARE · 2027</footer>
+ </div>
+</section>
+<section class="snap" id="memories">
+ <div class="glow"></div>
+ <div class="content">
+  <div class="eyebrow">Chapter three · A few more smiles</div>
+  <h2>Moments to remember ♡</h2>
+  <div class="gallery">
+   <figure><img src="assets/dharna-red.webp" alt="Dharna in a red outfit"><figcaption>Dharna · A lovely moment</figcaption></figure>
+   <figure><img src="assets/harsh-mirror.webp" alt="Harsh taking a mirror selfie"><figcaption>Harsh · A little snapshot</figcaption></figure>
+   <figure><img src="assets/dharna-braids.webp" alt="Dharna with braided hair"><figcaption>Dharna · A cheerful memory</figcaption></figure>
+   <figure><img src="assets/harsh-smile.webp" alt="Harsh smiling"><figcaption>Harsh · Keep smiling</figcaption></figure>
+  </div>
+  <div class="note">
+   <p>To more conversations, more laughter, kind words and new things to learn. Keep being curious, keep growing, and never stop believing in the good things ahead.</p>
+   <p class="quote">“May every new day give you one more reason to smile.”</p>
+   <div class="names">HAPPY NEW YEAR 2027 · HARSH & DHARNA</div>
+  </div>
+  <a class="next" href="#start">↺ BACK TO THE BEGINNING</a>
+  <footer>ONE NEW YEAR · MANY LITTLE MEMORIES</footer>
+ </div>
+</section>
+<script>
+const gift=document.getElementById('gift');
+const message=document.getElementById('giftMessage');
+gift.addEventListener('click',()=>{message.classList.toggle('show');gift.style.transform=message.classList.contains('show')?'rotateY(180deg) scale(.92)':'none';});
+document.getElementById('openMemories').addEventListener('click',()=>document.getElementById('memories').scrollIntoView({behavior:'smooth'}));
+const symbols=['♡','♥','✧','❀','✦'];
+for(let i=0;i<34;i++){
+ const el=document.createElement('span');
+ const isBubble=i%3===0;
+ el.className=isBubble?'bubble':'particle';
+ if(!isBubble)el.textContent=symbols[i%symbols.length];
+ el.style.setProperty('--x',Math.random()*100+'%');
+ el.style.setProperty('--s',(isBubble?10+Math.random()*25:10+Math.random()*17)+'px');
+ el.style.setProperty('--t',(9+Math.random()*14)+'s');
+ el.style.setProperty('--d',(-Math.random()*20)+'s');
+ el.style.setProperty('--drift',(-55+Math.random()*110)+'px');
+ document.body.appendChild(el);
+}
+</script>
+</body>
+</html>
