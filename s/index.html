@@ -7,7 +7,7 @@ const response=await fetch(API_BASE+"?id="+encodeURIComponent(id),{headers:{apik
 const data=await response.json();if(!response.ok)throw new Error(data.error||"Website unavailable");
 let html=await(await fetch("../index.html")).text();
 const esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
-const from=esc(data.from_name),to=esc(data.to_name),message=esc(data.message),title=esc(data.title),closing=esc(data.closing||"With warm wishes");
+const from=esc(data.from_name),to=esc(data.to_name),message=esc(data.message||"May the year ahead bring you happiness, confidence, good health, exciting opportunities and countless little moments worth remembering. Keep growing, keep smiling and always believe in yourself."),title=esc(data.title||"A little surprise for you"),closing=esc(data.closing||"With warm wishes");
 const relationship=data.relationship||"friend",theme=data.theme||"rose";
 const relationNames={girlfriend:["Dear","A special pair","A little moment together"],boyfriend:["Dear","A special pair","A little moment together"],friend:["Hey","Good friends","A friendship adventure"],bestfriend:["Dear best friend","Best friends","A best-friend adventure"],bestie:["Hey bestie","Besties","A bestie adventure"],sister:["Dear sis","Sibling memories","A sibling adventure"],brother:["Dear bro","Sibling memories","A sibling adventure"]};
 const words=relationNames[relationship]||relationNames.friend;
@@ -32,7 +32,20 @@ const left=doc.querySelector(".couple-left");if(left&&together)left.style.backgr
 const right=doc.querySelector(".couple-right");if(right&&(own||recipient))right.src=own||recipient;
 const gallery=doc.querySelectorAll(".gallery img");const roleOrder=["together","own","recipient","friend","bestfriend","bestie","group"];const ordered=[];for(const role of roleOrder){for(const photo of photos){if(photo.role===role&&!ordered.includes(photo.url))ordered.push(photo.url);}}for(const photo of photos){if(!ordered.includes(photo.url))ordered.push(photo.url);}gallery.forEach((img,i)=>{const url=ordered[i]||ordered[ordered.length-1];if(url)img.src=url;img.alt="A shared memory";});
 doc.querySelectorAll(".gallery figcaption").forEach((caption,i)=>{caption.textContent=["A memory to keep","A favourite moment","Always a good time","A little snapshot"][i]||"A shared memory";});
-const pageTitle=doc.querySelector("title");if(pageTitle)pageTitle.textContent=from+" × "+to+" | Little Moments";
+
+const pageTitle=doc.querySelector("title");if(pageTitle)pageTitle.textContent=from+" × "+to+" | HackBuildz";
+doc.querySelectorAll(".photo-frame").forEach(frame=>frame.remove());
+const galleryWrap=doc.querySelector(".gallery");
+if(galleryWrap){const figures=[...galleryWrap.querySelectorAll("figure")];const unique=[...new Set(ordered)];figures.forEach((figure,i)=>{if(!unique[i])figure.remove();else{const img=figure.querySelector("img");img.src=unique[i];img.alt="Uploaded memory";}});if(!unique.length)galleryWrap.closest(".snap")?.remove();}
+if(!photos.length){doc.querySelector("#chapter-two")?.remove();doc.querySelector("#memories")?.remove();}
+doc.querySelectorAll(".royal-couple").forEach(el=>el.innerHTML='<span>✨</span><span class="tiny-heart">♡</span><span>✨</span>');
+doc.querySelectorAll(".adventure-hint").forEach(el=>el.textContent="Help "+from+" complete two little jumps!");
+doc.querySelectorAll(".royal-ending h3").forEach(el=>el.textContent=from+" and "+to+" made it!");
+doc.querySelectorAll(".message strong,.promise-note h3").forEach(el=>el.textContent=words[0]+" "+to+",");
+const music=document.createElement("button");music.id="lmMusic";music.type="button";music.textContent="♫ Play gentle music";music.style.cssText="position:fixed;right:14px;bottom:14px;z-index:9999;border:1px solid #ffffffaa;border-radius:30px;padding:11px 15px;background:#fffE;color:"+p[1]+";box-shadow:0 5px 20px #0002;font:600 12px Arial,sans-serif;cursor:pointer";doc.body.appendChild(music);
+const musicCode='(()=>{let ctx=null,master=null,timer=null,on=false,step=0;const notes=[261.63,329.63,392,493.88,392,329.63,293.66,349.23];function note(){if(!ctx||!on)return;const t=ctx.currentTime,osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine";osc.frequency.value=notes[step++%notes.length];gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.022,t+.35);gain.gain.exponentialRampToValueAtTime(.0001,t+2.8);osc.connect(gain);gain.connect(master);osc.start(t);osc.stop(t+3);}const btn=document.getElementById("lmMusic");btn.addEventListener("click",async()=>{if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=.65;master.connect(ctx.destination);}if(!on){await ctx.resume();on=true;note();timer=setInterval(note,950);btn.textContent="♫ Pause music";}else{on=false;clearInterval(timer);await ctx.suspend();btn.textContent="♫ Play gentle music";}});})();';
+const musicScript=doc.createElement("script");musicScript.textContent=musicCode;doc.body.appendChild(musicScript);
+
 document.open();document.write("<!doctype html>"+doc.documentElement.outerHTML);document.close();
 }catch(error){state.textContent=error.message;}})();
 </script></body></html>
