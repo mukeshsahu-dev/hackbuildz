@@ -42,8 +42,9 @@ async function cleanupExpired() {
   const expired = await response.json();
   let removed = 0;
   for (const row of expired) {
-    for (const photoUrl of (Array.isArray(row.photos) ? row.photos : [])) {
-      const path = storagePathFromUrl(photoUrl);
+    for (const photoEntry of (Array.isArray(row.photos) ? row.photos : [])) {
+      const photoUrl = typeof photoEntry === "string" ? photoEntry : photoEntry?.url;
+      const path = typeof photoUrl === "string" ? storagePathFromUrl(photoUrl) : null;
       if (path) {
         const deletion = await fetch(`${SUPABASE_URL}/storage/v1/object/greeting-photos/${path}`,
           { method: "DELETE", headers: adminHeaders() });
