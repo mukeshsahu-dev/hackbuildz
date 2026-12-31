@@ -30,7 +30,7 @@ const take=(roles)=>{for(const role of roles){if(byRole[role]&&byRole[role].leng
 const together=take(["together","group"]),own=take(["own","friend","bestfriend","bestie"]),recipient=take(["recipient","bestfriend","bestie","friend"]);
 const left=doc.querySelector(".couple-left");if(left&&together)left.style.backgroundImage='url("'+together+'")';
 const right=doc.querySelector(".couple-right");if(right&&(own||recipient))right.src=own||recipient;
-const gallery=doc.querySelectorAll(".gallery img");const remaining=photos.map(photo=>photo.url);gallery.forEach((img,i)=>{const url=remaining[i]||remaining[remaining.length-1];if(url)img.src=url;img.alt="A shared memory";});
+const gallery=doc.querySelectorAll(".gallery img");const roleOrder=["together","own","recipient","friend","bestfriend","bestie","group"];const ordered=[];for(const role of roleOrder){for(const photo of photos){if(photo.role===role&&!ordered.includes(photo.url))ordered.push(photo.url);}}for(const photo of photos){if(!ordered.includes(photo.url))ordered.push(photo.url);}gallery.forEach((img,i)=>{const url=ordered[i]||ordered[ordered.length-1];if(url)img.src=url;img.alt="A shared memory";});
 doc.querySelectorAll(".gallery figcaption").forEach((caption,i)=>{caption.textContent=["A memory to keep","A favourite moment","Always a good time","A little snapshot"][i]||"A shared memory";});
 const pageTitle=doc.querySelector("title");if(pageTitle)pageTitle.textContent=from+" × "+to+" | Little Moments";
 document.open();document.write("<!doctype html>"+doc.documentElement.outerHTML);document.close();
